@@ -6,6 +6,7 @@ checkpoints for you). runner.py's verify/retry loop is NOT in play here: Studio
 tests the agent graph, the terminal scripts test the full harness.
 """
 
+import asyncio
 from dataclasses import replace
 
 from dotenv import load_dotenv
@@ -25,12 +26,14 @@ skilled, _, _ = build(replace(skilled_spec, checkpoint=False))
 _coder = None
 
 
-def coder():
+async def coder():
     # factory -> Daytona sandbox spins only when the coder graph is first used.
     # Memoized: langgraph dev calls the factory on EVERY graph access (schema
     # fetch, each run) — without the cache that leaked a new sandbox per call.
     # Still one sandbox per server process; auto-stops after 1 idle minute.
+    # async + to_thread: Daytona create is sync socket IO; on langgraph dev's
+    # event loop the blocking detector 500s the graph (Studio then hides it).
     global _coder
     if _coder is None:
-        _coder, _, _ = build(replace(coder_spec, checkpoint=False))
+        _coder, _, _ = await asyncio.to_thread(build, replace(coder_spec, checkpoint=False))
     return _coder

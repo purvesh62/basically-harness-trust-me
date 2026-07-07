@@ -23,7 +23,7 @@ def get_exchange_rate(currency: str) -> str:
 
 
 agent = create_deep_agent(
-    model="anthropic:claude-haiku-4-5-20251001",
+    model="anthropic:claude-sonnet-4-5",
     tools=[search_flights, get_exchange_rate],
     system_prompt=(
         "You are a travel booking assistant. Always quote prices in both USD "

@@ -15,7 +15,7 @@ class AgentSpec:
     name: str
     system_prompt: str
     description: str = ""  # how a PARENT agent picks this spec as a subagent
-    model: str = "claude-sonnet-5"
+    model: str = "anthropic:claude-sonnet-4-5"
     tools: list[Any] = field(default_factory=list)
     backend: str = "state"  # "state" | "local:<dir>" | "daytona"
     approve: list[str] = field(default_factory=list)  # tools gated by a human (HITL)
