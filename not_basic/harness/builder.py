@@ -28,6 +28,7 @@ def build(spec):
         backend=backend,
         middleware=mw,
         subagents=[to_subagent(s) for s in spec.subagents] or None,
+        skills=spec.skills or None,  # SKILL.md folders, read through the backend
         checkpointer=sqlite_checkpointer() if spec.checkpoint else None,
         name=spec.name,
     )

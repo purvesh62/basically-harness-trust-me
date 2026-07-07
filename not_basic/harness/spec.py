@@ -15,12 +15,13 @@ class AgentSpec:
     name: str
     system_prompt: str
     description: str = ""  # how a PARENT agent picks this spec as a subagent
-    model: str = "claude-haiku-4-5-20251001"
+    model: str = "claude-sonnet-5"
     tools: list[Any] = field(default_factory=list)
     backend: str = "state"  # "state" | "local:<dir>" | "daytona"
     approve: list[str] = field(default_factory=list)  # tools gated by a human (HITL)
     deny: list[str] = field(default_factory=list)  # tools hard-blocked by policy
     subagents: list[AgentSpec] = field(default_factory=list)
+    skills: list[str] = field(default_factory=list)  # backend paths holding SKILL.md folders
     verify: Verifier | None = None
     compaction: tuple[int, int] | None = None  # (trigger_msgs, keep_msgs)
     checkpoint: bool = True  # sqlite persistence -> resumable threads

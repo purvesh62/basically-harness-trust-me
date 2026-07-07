@@ -16,8 +16,10 @@ from not_basic.harness import build
 
 from not_basic.agents.coder import spec as coder_spec
 from not_basic.agents.hello import spec as hello_spec
+from not_basic.agents.skilled import spec as skilled_spec
 
 hello, _, _ = build(replace(hello_spec, checkpoint=False))
+skilled, _, _ = build(replace(skilled_spec, checkpoint=False))
 
 
 _coder = None

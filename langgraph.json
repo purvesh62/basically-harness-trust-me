@@ -3,6 +3,7 @@
   "graphs": {
     "travel_agent": "./not_basic/agents/travel_agent.py:agent",
     "hello": "./not_basic/agents/studio.py:hello",
+    "skilled": "./not_basic/agents/studio.py:skilled",
     "coder": "./not_basic/agents/studio.py:coder"
   },
   "env": ".env"
