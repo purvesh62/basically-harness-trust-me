@@ -12,8 +12,8 @@ from tools import make_tools, SCHEMAS
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 MODEL = "openai/gpt-3.5-turbo-16k"  # deliberately small and old (2023-era)
-MAX_ITERATIONS = 8  # stage safety only - the loop has no idea how it's doing
-TASK = ("Go to https://www.saucedemo.com and buy the 'Sauce Labs Backpack': add it to the "
+MAX_ITERATIONS = 6  # stage safety only - the loop has no idea how it's doing
+TASK = ("Go to https://www.saucedemo.com and buy the 'Sauce Labs Fleece Jacket': add it to the "
         "cart and complete checkout. Then tell me the order confirmation message.")
 
 client = OpenAI(base_url="https://openrouter.ai/api/v1",

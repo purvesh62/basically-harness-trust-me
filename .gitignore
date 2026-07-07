@@ -1,4 +1,8 @@
-.env
+**/.env
 .venv
 .serena
 .idea
+
+# LangGraph ignore files
+**/.langgraph_api
+workspace/

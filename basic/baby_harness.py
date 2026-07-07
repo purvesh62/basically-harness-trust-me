@@ -12,12 +12,12 @@ from tools import make_tools, SCHEMAS
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 MODEL = "openai/gpt-3.5-turbo-16k"  # same deliberately small, old model as naive.py
-TASK = ("Go to https://www.saucedemo.com and buy the 'Sauce Labs Backpack': add it to the "
+TASK = ("Go to https://www.saucedemo.com and buy the 'Sauce Labs Fleece Jacket': add it to the "
         "cart and complete checkout. Then tell me the order confirmation message.")
 CREDS = {"user": "standard_user", "pw": "secret_sauce"}  # the harness knows; the model is never told
 CHECKOUT = {"first": "Ada", "last": "Lovelace", "zip": "B3J 2K9"}  # same idea: harness data, not prompt data
 
-MAX_ITERATIONS = 10  # guardrail
+MAX_ITERATIONS = 6  # guardrail
 MAX_ATTEMPTS = 2  # retry budget
 SLEEP = 0  # seconds between tool calls
 
